@@ -26,6 +26,10 @@ eureka:
         defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
 
 resilience4j:
+    timelimiter:
+      instances:
+        insuranceTimeout:
+          timeout-duration: 1s
     circuitbreaker:
       instances:
         circuitBreakerFindById:
