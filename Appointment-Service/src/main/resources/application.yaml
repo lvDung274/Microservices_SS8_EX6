@@ -39,7 +39,7 @@ resilience4j:
       instances:
         retryFindById:
           max-attempts: 3
-          wait-duration: 1s
+          wait-duration: 2s
           fail-after-max-attempts: true # nếu như đã vượt ngưỡng thử sẽ ném lỗi
 
     ratelimiter:
