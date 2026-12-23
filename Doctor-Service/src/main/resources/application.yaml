@@ -2,7 +2,7 @@ spring:
   application:
     name: Doctor-Service
   datasource:
-    url: ${INVENTORY_DB_URL:jdbc:postgresql://localhost:5432/doctor_service_db}
+    url: ${DOCTOR_DB_URL:jdbc:postgresql://localhost:5432/doctor_service_db}
     username: postgres
     password: 123456
 

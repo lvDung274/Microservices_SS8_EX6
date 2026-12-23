@@ -33,7 +33,7 @@ resilience4j:
           sliding-window-size: 5
           failure-rate-threshold: 50 # mức độ lỗi chấp nhận được
           wait-duration-in-open-state: 10s
-          permitted-number-of-calls-in-half-open-state: 2
+          permitted-number-of-calls-in-half-open-state: 3
 
     retry:
       instances:
