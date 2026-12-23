@@ -38,8 +38,8 @@ public class AppointmentServiceImpl implements AppointmentService {
     )
 
     @RateLimiter(
-            name = "rateLimiterFindById",
-            fallbackMethod = "rateLimiterFallBack"
+            name = "searchDoctorLimit",
+            fallbackMethod = "searchDoctorLimitFallBack"
     )
     public Object findById(Long id) {
         //kiem tra phòng ban có tồn tại hay không
@@ -74,8 +74,8 @@ public class AppointmentServiceImpl implements AppointmentService {
         );
     }
 
-    public AppointmentResponse rateLimiterFallBack(Long id, RequestNotPermitted ex) {
-        log.warn("Rate limiter tá»« chá»‘i request, Appointment={}",id);
+    public AppointmentResponse searchDoctorLimitFallBack(Long id, RequestNotPermitted ex) {
+        log.warn("Rate limiter request, Appointment={}",id);
         throw new ResponseStatusException(
                 HttpStatus.SERVICE_UNAVAILABLE,
                 "Too many availability requests",
